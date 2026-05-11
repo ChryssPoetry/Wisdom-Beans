@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agora | Coffee, Community & Learning</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body {
+    background-color: #fffaf5;
+    color: #3e2723;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 350px;
+    max-height: 400px;
+}
+@media (min-width: 768px) {
+    .chart-container {
+        height: 400px;
+    }
+}
+.coffee-card {
+    background: #ffffff;
+    border-radius: 1.25rem;
+    padding: 2rem;
+    border: 1px solid #efebe9;
+    box-shadow: 0 10px 25px -5px rgba(62, 39, 35, 0.05);
+}
+.learning-pillar {
+    border-left: 4px solid #d84315;
+    padding-left: 1.5rem;
+    margin-bottom: 2rem;
+}
+.step-dot {
+    width: 12px;
+    height: 12px;
+    background: #d84315;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+</style>
+</head>
+<body class="antialiased">
+
+<header class="py-16 px-6 text-center bg-[#3e2723] text-[#efebe9]">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-4xl md:text-6xl font-black mb-4 tracking-tight">AGORA</h1>
+        <div class="w-24 h-1 bg-[#d84315] mx-auto mb-6"></div>
+        <p class="text-xl opacity-90 leading-relaxed font-light italic">
+            "A sanctuary for fine coffee, shared knowledge, and local community."
+        </p>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 py-16 space-y-24">
+
+    <section>
+        <div class="max-w-3xl mx-auto text-center mb-12">
+            <h2 class="text-3xl font-bold text-[#3e2723] mb-4">The Community Canvas</h2>
+            <p class="text-gray-600 leading-relaxed">
+                Our market analysis of 150 local participants identifies a strong desire for a "Third Place" that balances sensory pleasure with intellectual growth. The Agora is designed to facilitate these three primary social pillars.
+            </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div class="p-6">
+                <div class="text-4xl mb-4">&#9749;</div>
+                <h3 class="font-bold text-lg mb-2">The Sensory Pillar</h3>
+                <p class="text-sm text-gray-500">Focusing on ethical sourcing and manual lever extraction rituals.</p>
+            </div>
+            <div class="p-6">
+                <div class="text-4xl mb-4">&#128214;</div>
+                <h3 class="font-bold text-lg mb-2">The Learning Pillar</h3>
+                <p class="text-sm text-gray-500">Dedicated library zones and weekly "Socratic Coffee" workshops.</p>
+            </div>
+            <div class="p-6">
+                <div class="text-4xl mb-4">&#128109;</div>
+                <h3 class="font-bold text-lg mb-2">The Social Pillar</h3>
+                <p class="text-sm text-gray-500">Versatile seating for board games, debate, and family mornings.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="coffee-card">
+            <h3 class="text-xl font-bold mb-6 text-center">Audience Distribution (N=150)</h3>
+            <div class="chart-container">
+                <canvas id="commChart"></canvas>
+            </div>
+        </div>
+        <div class="space-y-6">
+            <h2 class="text-3xl font-bold">Community Segmentation</h2>
+            <p class="text-gray-600">
+                The largest segment (35%) consists of "Sophists"—intellectuals and students seeking a quiet but vibrant atmosphere for reading and debate. Digital nomads follow closely, requiring high-bandwidth focus zones.
+            </p>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-[#efebe9] p-4 rounded-lg">
+                    <span class="text-xs font-bold uppercase text-[#d84315]">Peak Hours</span>
+                    <p class="text-lg font-bold">09:00 - 13:00</p>
+                </div>
+                <div class="bg-[#efebe9] p-4 rounded-lg">
+                    <span class="text-xs font-bold uppercase text-[#d84315]">Avg. Ticket</span>
+                    <p class="text-lg font-bold">€4.80</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="max-w-3xl mx-auto text-center mb-12">
+            <h2 class="text-3xl font-bold mb-4">Capital Allocation (CAPEX)</h2>
+            <p class="text-gray-600">Investment is focused on high-durability, manual coffee equipment and "Old-World" renovation styles that encourage long-duration stays.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 coffee-card">
+                <div class="chart-container">
+                    <canvas id="investmentChart"></canvas>
+                </div>
+            </div>
+            <div class="lg:col-span-5 space-y-4">
+                <div class="p-4 border-l-4 border-[#3e2723]">
+                    <h4 class="font-bold">Manual Lever Machine</h4>
+                    <p class="text-sm text-gray-500">€5,500 - The heart of the ritual.</p>
+                </div>
+                <div class="p-4 border-l-4 border-[#bf360c]">
+                    <h4 class="font-bold">Aesthetic Renovation</h4>
+                    <p class="text-sm text-gray-500">€6,000 - Vintage wood and library shelving.</p>
+                </div>
+                <div class="p-4 border-l-4 border-[#ffab91]">
+                    <h4 class="font-bold">Reserve Fund</h4>
+                    <p class="text-sm text-gray-500">€3,000 - 3 months of OPEX runway.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-[#3e2723] text-white rounded-3xl p-8 md:p-12 shadow-2xl">
+        <div class="max-w-3xl mx-auto text-center mb-10">
+            <h2 class="text-3xl font-bold text-[#ffab91] mb-4">Year 1: Financial Trajectory</h2>
+            <p class="text-[#efebe9]/70">Projecting the path to operational breakeven by Month 4, balancing community growth with fixed commercial overheads.</p>
+        </div>
+        <div class="chart-container max-w-4xl">
+            <canvas id="revChart"></canvas>
+        </div>
+        <div class="mt-8 flex flex-wrap justify-center gap-8 text-center">
+            <div>
+                <p class="text-[#ffab91] text-xs font-bold uppercase">Commercial Rent</p>
+                <p class="text-xl font-bold">€650</p>
+            </div>
+            <div>
+                <p class="text-[#ffab91] text-xs font-bold uppercase">Staffing (x2)</p>
+                <p class="text-xl font-bold">€1,500</p>
+            </div>
+            <div>
+                <p class="text-[#ffab91] text-xs font-bold uppercase">Supply Chain</p>
+                <p class="text-xl font-bold">€1,200</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-3xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-12">The Agora Ritual Flow</h2>
+        <div class="space-y-0">
+            <div class="flex flex-col items-center">
+                <div class="w-64 p-4 border-2 border-[#3e2723] rounded-xl text-center font-bold bg-white">
+                    1. The Order & Aroma
+                    <p class="font-normal text-xs text-gray-500 mt-1">Manual lever prep at the bar.</p>
+                </div>
+                <div class="h-8 w-1 bg-[#d84315]"></div>
+                <div class="w-64 p-4 border-2 border-[#3e2723] rounded-xl text-center font-bold bg-white">
+                    2. The Choice of Space
+                    <p class="font-normal text-xs text-gray-500 mt-1">Quiet focus vs. Social exchange.</p>
+                </div>
+                <div class="h-8 w-1 bg-[#d84315]"></div>
+                <div class="w-64 p-4 border-2 border-[#d84315] rounded-xl text-center font-bold bg-[#fff8f1]">
+                    3. The Knowledge Loop
+                    <p class="font-normal text-xs text-gray-500 mt-1">Community library & workshops.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="py-12 border-t border-gray-200 text-center text-gray-400 text-sm">
+    <p>Agora Coffee Project &copy; 2026 • Financial & Community Strategy</p>
+    <p class="mt-2 uppercase tracking-widest text-[10px]">Zero SVG • No Mermaid JS • Canvas-Only Visualization</p>
+</footer>
+
+<script>
+const wrapLabel = (label, max = 16) => {
+    if (label.length <= max) return label;
+    const words = label.split(' ');
+    let lines = [];
+    let currentLine = '';
+    words.forEach(word => {
+        if ((currentLine + word).length > max) {
+            lines.push(currentLine.trim());
+            currentLine = word + ' ';
+        } else {
+            currentLine += word + ' ';
+        }
+    });
+    lines.push(currentLine.trim());
+    return lines;
+};
+
+const tooltipConfig = {
+    callbacks: {
+        title: function(tooltipItems) {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            return Array.isArray(label) ? label.join(' ') : label;
+        }
+    }
+};
+
+new Chart(document.getElementById('commChart').getContext('2d'), {
+    type: 'pie',
+    data: {
+        labels: ['Sophists (Learning)', 'Digital Nomads', 'Morning Mothers', 'Strategy Gamers', 'Youth (Culture)'].map(l => wrapLabel(l)),
+        datasets: [{
+            data: [35, 25, 15, 10, 15],
+            backgroundColor: ['#3e2723', '#5d4037', '#8d6e63', '#d84315', '#ff8a65'],
+            borderWidth: 2,
+            borderColor: '#fff'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { position: 'bottom' },
+            tooltip: tooltipConfig
+        }
+    }
+});
+
+new Chart(document.getElementById('investmentChart').getContext('2d'), {
+    type: 'bar',
+    data: {
+        labels: ['Renovations', 'Coffee Tech', 'Furniture', 'Inventory', 'Reserve Fund'].map(l => wrapLabel(l)),
+        datasets: [{
+            label: 'Investment (€)',
+            data: [6000, 5500, 3500, 3000, 3000],
+            backgroundColor: '#d84315',
+            borderRadius: 6
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false }, tooltip: tooltipConfig },
+        scales: {
+            x: { grid: { color: '#efebe9' } },
+            y: { grid: { display: false } }
+        }
+    }
+});
+
+new Chart(document.getElementById('revChart').getContext('2d'), {
+    type: 'line',
+    data: {
+        labels: ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10', 'M11', 'M12'],
+        datasets: [{
+            label: 'Monthly Revenue',
+            data: [1900, 2400, 2900, 3600, 4100, 4400, 4800, 5000, 5300, 5700, 6100, 6500],
+            borderColor: '#ffab91',
+            backgroundColor: 'rgba(255, 171, 145, 0.1)',
+            fill: true,
+            tension: 0.4
+        }, {
+            label: 'Total Expenses',
+            data: Array(12).fill(3350),
+            borderColor: '#d84315',
+            borderDash: [5, 5],
+            fill: false
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { labels: { color: '#efebe9' } },
+            tooltip: tooltipConfig
+        },
+        scales: {
+            y: { grid: { color: 'rgba(239, 235, 233, 0.1)' }, ticks: { color: '#efebe9' } },
+            x: { ticks: { color: '#efebe9' } }
+        }
+    }
+});
+</script>
+</body>
+</html>
